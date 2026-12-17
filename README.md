@@ -1,3 +1,5 @@
+English | [繁體中文](./README.zh-Hant.md)
+
 # bazi-true-solar-time-mcp
 
 Astronomical True Solar Time & Four Pillars (BaZi) MCP server in TypeScript. It applies longitude correction, the equation of time, historical daylight saving time, and exact solar-term boundaries before assigning the pillars, and returns the uncalibrated clock chart beside the corrected one.
