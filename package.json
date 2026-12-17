@@ -1,5 +1,5 @@
 {
-  "name": "bazi-true-solar-time-mcp",
+  "name": "bazi-brief-mcp",
   "version": "1.0.0",
   "description": "Astronomical True Solar Time & Four Pillars (BaZi) MCP server — corrects longitude, equation of time, and DST so your Hour Pillar isn't flipped.",
   "type": "module",
@@ -8,10 +8,10 @@
   "homepage": "https://bazibrief.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/bazibrief/bazi-true-solar-time-mcp.git"
+    "url": "https://github.com/bazibrief/bazi-brief-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/bazibrief/bazi-true-solar-time-mcp/issues"
+    "url": "https://github.com/bazibrief/bazi-brief-mcp/issues"
   },
   "keywords": [
     "mcp",
@@ -24,7 +24,7 @@
     "node": ">=20"
   },
   "bin": {
-    "bazi-true-solar-time-mcp": "./dist/cli.js"
+    "bazi-brief-mcp": "./dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

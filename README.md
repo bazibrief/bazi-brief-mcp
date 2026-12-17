@@ -1,6 +1,6 @@
 English | [繁體中文](./README.zh-Hant.md)
 
-# bazi-true-solar-time-mcp
+# bazi-brief-mcp
 
 Astronomical True Solar Time & Four Pillars (BaZi) MCP server in TypeScript. It applies longitude correction, the equation of time, historical daylight saving time, and exact solar-term boundaries before assigning the pillars, and returns the uncalibrated clock chart beside the corrected one.
 
@@ -45,15 +45,15 @@ Claude Desktop (`claude_desktop_config.json`) and Cursor (`mcp.json`):
 ```json
 {
   "mcpServers": {
-    "bazi-true-solar-time": {
+    "bazi-brief-mcp": {
       "command": "npx",
-      "args": ["-y", "bazi-true-solar-time-mcp"]
+      "args": ["-y", "bazi-brief-mcp"]
     }
   }
 }
 ```
 
-The package exposes the `bazi-true-solar-time-mcp` binary and speaks MCP over stdio. No API key is needed.
+The package exposes the `bazi-brief-mcp` binary and speaks MCP over stdio. No API key is needed.
 
 ### Example call
 
@@ -228,7 +228,7 @@ Invalid bodies return `400` with `error: "invalid_request"` and field-level `iss
 The built package also exports the pure engine:
 
 ```ts
-import { calculateTrueSolar } from "bazi-true-solar-time-mcp";
+import { calculateTrueSolar } from "bazi-brief-mcp";
 
 const result = calculateTrueSolar({
   birthDate: "2000-12-21",

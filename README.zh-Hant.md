@@ -1,6 +1,6 @@
 [English](./README.md) | 繁體中文
 
-# bazi-true-solar-time-mcp
+# bazi-brief-mcp
 
 以 TypeScript 撰寫的天文真太陽時與四柱（八字）MCP 伺服器。它會在排定四柱之前，依序套用經度修正、均時差、歷史夏令時間與精確節氣界線，並將未校準的鐘錶命盤與校正後的命盤並列回傳。
 
@@ -45,15 +45,15 @@ Claude Desktop（`claude_desktop_config.json`）與 Cursor（`mcp.json`）：
 ```json
 {
   "mcpServers": {
-    "bazi-true-solar-time": {
+    "bazi-brief-mcp": {
       "command": "npx",
-      "args": ["-y", "bazi-true-solar-time-mcp"]
+      "args": ["-y", "bazi-brief-mcp"]
     }
   }
 }
 ```
 
-此套件提供 `bazi-true-solar-time-mcp` 執行檔，透過 stdio 使用 MCP 協定，不需要 API 金鑰。
+此套件提供 `bazi-brief-mcp` 執行檔，透過 stdio 使用 MCP 協定，不需要 API 金鑰。
 
 ### 呼叫示例
 
@@ -228,7 +228,7 @@ curl -s https://your-worker.example.workers.dev/api/calculate \
 建置後的套件同時匯出純引擎：
 
 ```ts
-import { calculateTrueSolar } from "bazi-true-solar-time-mcp";
+import { calculateTrueSolar } from "bazi-brief-mcp";
 
 const result = calculateTrueSolar({
   birthDate: "2000-12-21",

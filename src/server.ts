@@ -3,7 +3,7 @@ import { calculateTrueSolar } from "./engine.js";
 import { calculateInputSchema, calculateInputShape, calculationResultSchema } from "./schema.js";
 import type { CalculateInput } from "./types.js";
 
-export const SERVER_NAME = "bazi-true-solar-time-mcp";
+export const SERVER_NAME = "bazi-brief-mcp";
 export const SERVER_VERSION = "1.0.0";
 
 export const TOOL_NAME = "calculate_bazi_true_solar_time";

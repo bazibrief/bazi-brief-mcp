@@ -25,7 +25,7 @@ describe("worker HTTP API", () => {
     const response = await worker.fetch(new Request("https://worker.test/"));
     expect(response.status).toBe(200);
     const body = (await response.json()) as Record<string, any>;
-    expect(body.name).toBe("bazi-true-solar-time-mcp");
+    expect(body.name).toBe("bazi-brief-mcp");
     expect(body.endpoints).toEqual({
       mcp: "POST /mcp",
       calculate: "POST /api/calculate",
@@ -112,7 +112,7 @@ describe("worker HTTP API", () => {
     );
     expect(init.status).toBe(200);
     const initBody = (await init.json()) as Record<string, any>;
-    expect(initBody.result.serverInfo.name).toBe("bazi-true-solar-time-mcp");
+    expect(initBody.result.serverInfo.name).toBe("bazi-brief-mcp");
 
     const list = await postJson(
       "/mcp",

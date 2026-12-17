@@ -92,6 +92,6 @@ describe("calculate_bazi_true_solar_time MCP tool", () => {
     });
     expect(parsed.success).toBe(false);
     expect(parsed.error?.issues.length).toBeGreaterThanOrEqual(5);
-    expect(SERVER_NAME).toBe("bazi-true-solar-time-mcp");
+    expect(SERVER_NAME).toBe("bazi-brief-mcp");
   });
 });
