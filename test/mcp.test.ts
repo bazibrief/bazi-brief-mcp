@@ -58,6 +58,10 @@ describe("calculate_bazi_true_solar_time MCP tool", () => {
     expect(structured.trueSolarTime).toBe("1990-07-14 10:24");
     expect(structured.offsetMinutes.total).toBeCloseTo(-66.22, 2);
     expect(structured.offsetMinutes.utcOffset).toBe(60);
+    expect(structured.offsetMinutes.longitude).toBe(-60.51);
+    expect(
+      structured.offsetMinutes.longitude + structured.offsetMinutes.equationOfTime,
+    ).toBeCloseTo(structured.offsetMinutes.total, 2);
     expect(structured.pillarShiftCheck.hourPillarShifted).toBe(true);
     expect(structured.pillarShiftCheck.dayPillarShifted).toBe(false);
     expect(structured.pillarShiftCheck.clock.hour).toBe("壬午");

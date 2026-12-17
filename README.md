@@ -13,7 +13,7 @@ This server does the correction deterministically from the supplied longitude an
 ## What it calculates
 
 - Civil-to-UTC resolution with the historical IANA offset, including DST and non-hour offsets.
-- True solar time: civil time + (longitude × 4 minutes/degree) − UTC offset + equation of time (NOAA Fourier approximation).
+- True solar time: longitude correction = (longitude × 4 minutes/degree) − UTC offset, measured from the central meridian of the clock's time zone using the actual UTC offset on that day (including DST); true solar time = civil time + longitude correction + equation of time (NOAA Fourier approximation).
 - BaZi year and month from the Sun's apparent geocentric ecliptic longitude; the year changes at Li Chun (315°), and each following 30° opens the next month.
 - Four Pillars with 五虎遁 month stems, 五鼠遁 hour stems, day pillars from the 2000-01-07 甲子 anchor, and the late-Zi rule that rolls the day forward at 23:00 true solar time.
 - `pillarShiftCheck`: clock pillars versus true-solar pillars, with `hourPillarShifted`, `dayPillarShifted`, and the changed pillars.
@@ -82,7 +82,7 @@ London is on British Summer Time (UTC+1) on 1990-07-14. The true solar time is 1
   "offsetMinutes": {
     "utcOffset": 60,
     "utcOffsetLabel": "GMT+1 UTC+1:00",
-    "longitude": -0.51,
+    "longitude": -60.51,
     "equationOfTime": -5.71,
     "total": -66.22
   },

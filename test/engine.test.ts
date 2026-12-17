@@ -22,6 +22,9 @@ describe("true solar correction", () => {
     expect(result.offsetMinutes.longitude).toBe(-0.51);
     expect(result.offsetMinutes.equationOfTime).toBeCloseTo(-5.72, 2);
     expect(result.offsetMinutes.total).toBeCloseTo(-6.23, 2);
+    expect(
+      result.offsetMinutes.longitude + result.offsetMinutes.equationOfTime,
+    ).toBeCloseTo(result.offsetMinutes.total, 2);
 
     const labels = [
       result.fourPillars.year,
@@ -48,7 +51,13 @@ describe("true solar correction", () => {
 
     expect(result.trueSolarTime).toBe("1990-07-14 10:24");
     expect(result.offsetMinutes.utcOffset).toBe(60);
+    expect(result.offsetMinutes.longitude).toBe(-60.51);
+    expect(result.offsetMinutes.equationOfTime).toBeCloseTo(-5.71, 2);
     expect(result.offsetMinutes.total).toBeCloseTo(-66.22, 2);
+    expect(result.offsetMinutes.longitude + result.offsetMinutes.equationOfTime).toBeCloseTo(
+      result.offsetMinutes.total,
+      2,
+    );
 
     expect(result.pillarShiftCheck.clock.year).toBe("庚午");
     expect(result.pillarShiftCheck.clock.month).toBe("癸未");
@@ -81,6 +90,27 @@ describe("true solar correction", () => {
     expect(result.pillarShiftCheck.trueSolar.month).toBe("戊午");
     expect(result.pillarShiftCheck.trueSolar.day).toBe("丁巳");
     expect(result.pillarShiftCheck.trueSolar.hour).toBe("乙巳");
+  });
+
+  it("reports longitude correction relative to the zone meridian for Mudanjiang", () => {
+    const result = calculateTrueSolar({
+      birthDate: "1984-04-08",
+      birthTime: "12:00",
+      longitude: 129.62594,
+      timezone: "Asia/Shanghai",
+      gender: "male",
+      cityName: "Mudanjiang",
+    });
+
+    expect(result.offsetMinutes.utcOffset).toBe(480);
+    expect(result.offsetMinutes.longitude).toBe(38.5);
+    expect(result.offsetMinutes.equationOfTime).toBeCloseTo(-1.87, 2);
+    expect(result.offsetMinutes.total).toBeCloseTo(36.63, 2);
+    expect(
+      result.offsetMinutes.longitude + result.offsetMinutes.equationOfTime,
+    ).toBeCloseTo(result.offsetMinutes.total, 2);
+    expect(result.offsetMinutes.equationOfTime).toBeCloseTo(-1.9, 1);
+    expect(result.offsetMinutes.total).toBeCloseTo(36.6, 1);
   });
 });
 

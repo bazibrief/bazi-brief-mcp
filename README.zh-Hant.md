@@ -13,7 +13,7 @@
 ## 計算內容
 
 - 依歷史 IANA 時區偏移將民用時間轉為 UTC，包含夏令時間與非整小時偏移。
-- 真太陽時：民用時間 +（經度 × 4 分鐘/度）− UTC 偏移 + 均時差（NOAA 傅立葉近似）。
+- 真太陽時：經度修正 =（經度 × 4 分鐘/度）− UTC 偏移，即相對於鐘錶所在時區中央經線，並採用當日實際 UTC 偏移（含夏令時間）；真太陽時 = 民用時間 + 經度修正 + 均時差（NOAA 傅立葉近似）。
 - 依太陽視黃經決定八字年與月：年柱在立春（315°）換年，之後每 30° 開啟下一個月。
 - 四柱：月干採五虎遁、時干採五鼠遁、日柱以西元 2000-01-07 甲子為錨點，並在真太陽時 23:00 起套用晚子時換日。
 - `pillarShiftCheck`：比較鐘錶四柱與真太陽時四柱，回傳 `hourPillarShifted`、`dayPillarShifted` 及變動的柱。
@@ -82,7 +82,7 @@ Claude Desktop（`claude_desktop_config.json`）與 Cursor（`mcp.json`）：
   "offsetMinutes": {
     "utcOffset": 60,
     "utcOffsetLabel": "GMT+1 UTC+1:00",
-    "longitude": -0.51,
+    "longitude": -60.51,
     "equationOfTime": -5.71,
     "total": -66.22
   },

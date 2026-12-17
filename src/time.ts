@@ -95,8 +95,8 @@ export function computeTrueSolar(
   const instant = civilToUtc(date, time, location.timezone);
   const utcOffsetMinutes = getUtcOffsetMinutes(instant, location.timezone);
   const eot = equationOfTimeMinutes(instant);
-  const longitudeCorrectionMinutes = location.longitude * 4;
-  const totalCorrectionMinutes = longitudeCorrectionMinutes - utcOffsetMinutes + eot;
+  const longitudeCorrectionMinutes = location.longitude * 4 - utcOffsetMinutes;
+  const totalCorrectionMinutes = longitudeCorrectionMinutes + eot;
   const [hh, mm] = time.split(":").map(Number);
   const trueSolarMinutes = hh * 60 + mm + totalCorrectionMinutes;
   const roundedMinutes = Math.round(trueSolarMinutes);

@@ -1,6 +1,6 @@
 {
   "name": "bazi-brief-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Astronomical True Solar Time & Four Pillars (BaZi) MCP server — corrects longitude, equation of time, and DST so your Hour Pillar isn't flipped.",
   "type": "module",
   "license": "MIT",
