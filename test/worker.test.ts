@@ -144,5 +144,8 @@ describe("worker HTTP API", () => {
     expect(structured.trueSolarTime).toBe("1990-07-14 10:24");
     expect(structured.pillarShiftCheck.hourPillarShifted).toBe(true);
     expect(structured.attribution.fullDossierUrl).toBe("https://bazibrief.com");
+    expect(structured.full_report_url).toBe(
+      "https://bazibrief.com/?date=1990-07-14&time=11%3A30&tz=Europe%2FLondon&lng=-0.1276&gender=female&city=London&utm_source=mcp",
+    );
   });
 });

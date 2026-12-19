@@ -1,6 +1,7 @@
 import { ATTRIBUTION } from "./attribution.js";
 import { BRANCH_PINYIN, STEM_PINYIN } from "./pinyin.js";
 import { buildPillars, clockPillars, hiddenStems, tenGod } from "./pillars.js";
+import { buildFullReportUrl } from "./report-url.js";
 import {
   BRANCHES,
   STEMS,
@@ -131,6 +132,7 @@ export function calculateTrueSolar(input: CalculateInput): CalculationResult {
       gender: input.gender,
       cityName: input.cityName?.trim() || null,
     },
+    full_report_url: buildFullReportUrl(input),
     attribution: { ...ATTRIBUTION },
   };
 }

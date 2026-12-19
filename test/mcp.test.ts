@@ -77,10 +77,47 @@ describe("calculate_bazi_true_solar_time MCP tool", () => {
       methodologyUrl: "https://bazibrief.com/methodology",
       fullDossierUrl: "https://bazibrief.com",
     });
+    expect(structured.full_report_url).toBe(
+      "https://bazibrief.com/?date=1990-07-14&time=11%3A30&tz=Europe%2FLondon&lng=-0.1276&gender=female&city=London&utm_source=mcp",
+    );
     expect(calculationResultSchema.safeParse(structured).success).toBe(true);
 
     const text = (response.content as Array<{ type: string; text?: string }>)[0]?.text ?? "";
     expect(JSON.parse(text)).toEqual(structured);
+
+    await client.close();
+    await server.close();
+  });
+
+  it("omits city from full_report_url when no cityName was supplied", async () => {
+    const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+    const server = createMcpServer();
+    await server.connect(serverTransport);
+    const client = new Client({ name: "vitest-client", version: "1.0.0" });
+    await client.connect(clientTransport);
+
+    const response = await client.callTool({
+      name: TOOL_NAME,
+      arguments: {
+        birthDate: "1990-07-14",
+        birthTime: "11:30",
+        longitude: 121.4737,
+        timezone: "Asia/Shanghai",
+        gender: "male",
+      },
+    });
+
+    const structured = response.structuredContent as Record<string, any>;
+    const url = new URL(structured.full_report_url);
+    expect(url.origin).toBe("https://bazibrief.com");
+    expect(url.pathname).toBe("/");
+    expect(url.searchParams.get("date")).toBe("1990-07-14");
+    expect(url.searchParams.get("time")).toBe("11:30");
+    expect(url.searchParams.get("tz")).toBe("Asia/Shanghai");
+    expect(url.searchParams.get("lng")).toBe("121.4737");
+    expect(url.searchParams.get("gender")).toBe("male");
+    expect(url.searchParams.has("city")).toBe(false);
+    expect(url.searchParams.get("utm_source")).toBe("mcp");
 
     await client.close();
     await server.close();

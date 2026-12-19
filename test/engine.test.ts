@@ -252,5 +252,6 @@ describe("structured response facts", () => {
       fullDossierUrl: "https://bazibrief.com",
     });
     expect(ATTRIBUTION).toEqual(result.attribution);
+    expect(result.full_report_url).toContain("utm_source=mcp");
   });
 });

@@ -34,7 +34,7 @@ Tool name: `calculate_bazi_true_solar_time`
 | `gender` | string | yes | `male` or `female` |
 | `cityName` | string | no | Display label echoed in the response |
 
-The result is returned both as a JSON text block and as MCP `structuredContent` with a declared output schema.
+The result is returned both as a JSON text block and as MCP `structuredContent` with a declared output schema. It includes `full_report_url`, which opens the same chart pre-filled on bazibrief.com with `utm_source=mcp`; the full 11-page reading and PDF can be unlocked there without re-entering birth details.
 
 ## Local stdio mode
 
@@ -79,6 +79,7 @@ London is on British Summer Time (UTC+1) on 1990-07-14. The true solar time is 1
 {
   "clockTime": "1990-07-14 11:30",
   "trueSolarTime": "1990-07-14 10:24",
+  "full_report_url": "https://bazibrief.com/?date=1990-07-14&time=11%3A30&tz=Europe%2FLondon&lng=-0.1276&gender=female&city=London&utm_source=mcp",
   "offsetMinutes": {
     "utcOffset": 60,
     "utcOffsetLabel": "GMT+1 UTC+1:00",

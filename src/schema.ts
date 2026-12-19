@@ -117,6 +117,7 @@ export const calculationResultSchema = z.object({
     gender: z.enum(["male", "female"]),
     cityName: z.string().nullable(),
   }),
+  full_report_url: z.string(),
   attribution: z.object({
     methodologyUrl: z.string(),
     fullDossierUrl: z.string(),

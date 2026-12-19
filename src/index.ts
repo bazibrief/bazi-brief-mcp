@@ -1,4 +1,5 @@
 export { ATTRIBUTION } from "./attribution.js";
+export { buildFullReportUrl, SITE_ORIGIN } from "./report-url.js";
 export { calculateTrueSolar } from "./engine.js";
 export { calculateInputSchema, calculationResultSchema } from "./schema.js";
 export { createMcpServer, SERVER_NAME, SERVER_VERSION, TOOL_NAME } from "./server.js";

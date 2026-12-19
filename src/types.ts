@@ -115,5 +115,6 @@ export interface CalculationResult {
     gender: Gender;
     cityName: string | null;
   };
+  full_report_url: string;
   attribution: Attribution;
 }
