@@ -28,6 +28,25 @@ describe("calculate_bazi_true_solar_time MCP tool", () => {
     expect(tool?.inputSchema.required).toEqual(
       expect.arrayContaining(["birthDate", "birthTime", "longitude", "timezone", "gender"]),
     );
+    const properties = tool?.inputSchema.properties as Record<string, { description?: string }>;
+    for (const field of [
+      "birthDate",
+      "birthTime",
+      "longitude",
+      "timezone",
+      "gender",
+      "cityName",
+    ]) {
+      expect(properties[field]?.description, `${field} description`).toBeTruthy();
+    }
+    expect(properties.longitude?.description).toContain("east is positive");
+    expect(properties.timezone?.description).toContain("IANA");
+    expect(properties.gender?.description).toContain("prefilled bazibrief.com report URL");
+    expect(properties.cityName?.description).toContain("Optional display label");
+    expect(tool?.description).toContain("natal chart facts only");
+    expect(tool?.description).toContain("no luck cycles");
+    expect(tool?.description).toContain("fullReportUrl");
+    expect(tool?.description).not.toContain("full_report_url");
 
     await client.close();
     await server.close();
@@ -73,11 +92,12 @@ describe("calculate_bazi_true_solar_time MCP tool", () => {
       branchElement: "fire",
     });
     expect(structured.fiveElements.total).toBe(8);
+    expect(structured.fourPillars.day.tenGod).toBe("日主");
     expect(structured.attribution).toEqual({
       methodologyUrl: "https://bazibrief.com/methodology",
       fullDossierUrl: "https://bazibrief.com",
     });
-    expect(structured.full_report_url).toBe(
+    expect(structured.fullReportUrl).toBe(
       "https://bazibrief.com/?date=1990-07-14&time=11%3A30&tz=Europe%2FLondon&lng=-0.1276&gender=female&city=London&utm_source=mcp",
     );
     expect(calculationResultSchema.safeParse(structured).success).toBe(true);
@@ -89,7 +109,7 @@ describe("calculate_bazi_true_solar_time MCP tool", () => {
     await server.close();
   });
 
-  it("omits city from full_report_url when no cityName was supplied", async () => {
+  it("omits city from fullReportUrl when no cityName was supplied", async () => {
     const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
     const server = createMcpServer();
     await server.connect(serverTransport);
@@ -108,7 +128,7 @@ describe("calculate_bazi_true_solar_time MCP tool", () => {
     });
 
     const structured = response.structuredContent as Record<string, any>;
-    const url = new URL(structured.full_report_url);
+    const url = new URL(structured.fullReportUrl);
     expect(url.origin).toBe("https://bazibrief.com");
     expect(url.pathname).toBe("/");
     expect(url.searchParams.get("date")).toBe("1990-07-14");

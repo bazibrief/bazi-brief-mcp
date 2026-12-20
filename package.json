@@ -1,7 +1,7 @@
 {
   "name": "bazi-brief-mcp",
-  "version": "1.0.1",
-  "description": "Astronomical True Solar Time & Four Pillars (BaZi) MCP server — corrects longitude, equation of time, and DST so your Hour Pillar isn't flipped.",
+  "version": "1.1.0",
+  "description": "Our MCP server for traditional Four Pillars of Destiny calculations is open source on GitHub. BaZi Brief's editorial reports and web-based services remain proprietary.",
   "type": "module",
   "license": "MIT",
   "author": "BaZi Brief",
@@ -53,6 +53,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
+    "pretest": "npm run build",
     "test": "vitest run",
     "test:watch": "vitest",
     "start": "node dist/cli.js",

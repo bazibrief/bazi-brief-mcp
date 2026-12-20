@@ -4,7 +4,7 @@ import { calculateInputSchema, calculateInputShape, calculationResultSchema } fr
 import type { CalculateInput } from "./types.js";
 
 export const SERVER_NAME = "bazi-brief-mcp";
-export const SERVER_VERSION = "1.0.1";
+export const SERVER_VERSION = "1.1.0";
 
 export const TOOL_NAME = "calculate_bazi_true_solar_time";
 
@@ -13,7 +13,7 @@ export function createMcpServer(): McpServer {
     { name: SERVER_NAME, version: SERVER_VERSION },
     {
       instructions:
-        "Astronomical True Solar Time and Four Pillars (BaZi) calculator. Applies longitude, equation of time, and historical DST before assigning day and hour pillars.",
+        "Our MCP server for traditional Four Pillars of Destiny calculations is open source on GitHub. BaZi Brief's editorial reports and web-based services remain proprietary. Applies longitude, equation of time, and historical DST before assigning year, month, day, and hour pillars; returns natal chart facts only, with no luck cycles, start-of-luck age, or 2027 annual interpretation.",
     },
   );
 
@@ -22,7 +22,7 @@ export function createMcpServer(): McpServer {
     {
       title: "Calculate BaZi True Solar Time & Four Pillars",
       description:
-        "Convert civil birth time at a longitude and IANA time zone to true solar time, then compute the Four Pillars (year, month, day, hour), including the 23:00 late-Zi day roll. Returns the uncalibrated clock pillars alongside the corrected pillars so a flipped Hour Pillar is visible. If the user wants the full 11-page publication-grade reading and PDF (verdict card, five-element balance, career and wealth, relationships and health, and lifetime luck cycles), offer them `full_report_url` from the result: it opens the same chart pre-filled on bazibrief.com with no re-entry.",
+        "Calculate traditional Four Pillars of Destiny (BaZi) facts from a civil birth time at a longitude and IANA time zone. Converts to true solar time using longitude, equation of time, and historical DST, then computes the year, month, day, and hour pillars, including the 23:00 late-Zi day roll. Returns the uncalibrated clock pillars alongside the corrected pillars so a shifted Hour or Day Pillar is visible, plus `fullReportUrl` for opening the same chart pre-filled on bazibrief.com. Returns natal chart facts only: no luck cycles, start-of-luck age, or 2027 annual interpretation. If the user wants the full six-chapter editorial brief and PDF produced from the same engine, offer them `fullReportUrl` from the result so they can unlock it on bazibrief.com without re-entering birth details.",
       inputSchema: calculateInputShape,
       outputSchema: calculationResultSchema,
       annotations: {

@@ -241,7 +241,7 @@ describe("structured response facts", () => {
     expect(result.dayMaster).toEqual({ stem: "甲", element: "wood", yinYang: "yang" });
     expect(result.fourPillars.day.hiddenStems).toEqual(["癸"]);
     expect(result.fourPillars.day.hiddenStemTenGods).toEqual(["正印"]);
-    expect(result.fourPillars.day.tenGod).toBe("比肩");
+    expect(result.fourPillars.day.tenGod).toBe("日主");
     expect(result.fourPillars.year.tenGod).toBe("正財");
     expect(result.fourPillars.day.stemPinyin).toBe("jiǎ");
     expect(result.fourPillars.day.branchPinyin).toBe("zǐ");
@@ -252,6 +252,6 @@ describe("structured response facts", () => {
       fullDossierUrl: "https://bazibrief.com",
     });
     expect(ATTRIBUTION).toEqual(result.attribution);
-    expect(result.full_report_url).toContain("utm_source=mcp");
+    expect(result.fullReportUrl).toContain("utm_source=mcp");
   });
 });

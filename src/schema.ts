@@ -17,20 +17,38 @@ export const birthDateSchema = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/, "invalid_calendar_date")
   .refine(isCalendarDate, "invalid_calendar_date")
-  .refine((value) => value >= "1900-01-01" && value <= "2100-12-31", "date_out_of_range");
+  .refine((value) => value >= "1900-01-01" && value <= "2100-12-31", "date_out_of_range")
+  .describe(
+    "Birth date in YYYY-MM-DD format; must be a real calendar date from 1900-01-01 through 2100-12-31.",
+  );
 
 export const birthTimeSchema = z
   .string()
   .regex(/^\d{2}:\d{2}$/, "invalid_clock_time")
-  .refine(isClockTime, "invalid_clock_time");
+  .refine(isClockTime, "invalid_clock_time")
+  .describe("Civil birth time at the birth place in 24-hour HH:mm format, from 00:00 to 23:59.");
 
-export const longitudeSchema = z.number().finite().min(-180).max(180);
+export const longitudeSchema = z
+  .number()
+  .finite()
+  .min(-180)
+  .max(180)
+  .describe(
+    "Birth-place longitude in decimal degrees from -180 to 180; east is positive and west is negative.",
+  );
 export const timezoneSchema = z
   .string()
   .min(1)
   .max(80)
-  .refine(isValidIanaTimeZone, "invalid_iana_timezone");
-export const genderSchema = z.enum(["male", "female"]);
+  .refine(isValidIanaTimeZone, "invalid_iana_timezone")
+  .describe(
+    "IANA time zone name for the birth place, such as Europe/London or Asia/Shanghai.",
+  );
+export const genderSchema = z
+  .enum(["male", "female"])
+  .describe(
+    "Gender, male or female. Currently only echoed in the result and added to the prefilled bazibrief.com report URL; no luck cycles are calculated.",
+  );
 
 export const calculateInputShape = {
   birthDate: birthDateSchema,
@@ -38,7 +56,15 @@ export const calculateInputShape = {
   longitude: longitudeSchema,
   timezone: timezoneSchema,
   gender: genderSchema,
-  cityName: z.string().trim().min(1).max(120).optional(),
+  cityName: z
+    .string()
+    .trim()
+    .min(1)
+    .max(120)
+    .optional()
+    .describe(
+      "Optional display label for the birth city, trimmed to 1-120 characters; echoed in the result and added to the prefilled report URL when provided.",
+    ),
 };
 
 export const calculateInputSchema = z.strictObject(calculateInputShape);
@@ -117,7 +143,7 @@ export const calculationResultSchema = z.object({
     gender: z.enum(["male", "female"]),
     cityName: z.string().nullable(),
   }),
-  full_report_url: z.string(),
+  fullReportUrl: z.string(),
   attribution: z.object({
     methodologyUrl: z.string(),
     fullDossierUrl: z.string(),

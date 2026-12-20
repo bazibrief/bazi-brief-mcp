@@ -2,13 +2,17 @@
 
 # bazi-brief-mcp
 
-以 TypeScript 撰寫的天文真太陽時與四柱（八字）MCP 伺服器。它會在排定四柱之前，依序套用經度修正、均時差、歷史夏令時間與精確節氣界線，並將未校準的鐘錶命盤與校正後的命盤並列回傳。
+Our MCP server for traditional Four Pillars of Destiny calculations is open source on GitHub. BaZi Brief's editorial reports and web-based services remain proprietary.
+
+本專案是以 TypeScript 撰寫的四柱（八字）與真太陽時 MCP 伺服器。它會在排定四柱之前，依序套用經度修正、均時差、歷史夏令時間與精確節氣界線，並將未校準的鐘錶命盤與校正後的命盤並列回傳。
 
 ## 為什麼一般八字工具會把時柱排錯
 
 多數排盤工具直接把民用鐘錶時間當成當地太陽時。位於經度 0° 卻使用 UTC+1 時，整張盤會早一小時；在倫敦西經 0.1276°，光是經度項就約為 -0.51 分鐘，一月時均時差再推移約 -5.7 分鐘。這幾分鐘就足以把 11:30 推回前一個兩小時地支，或讓 23:59 跨過 23:00 晚子時換日界線。歷史夏令時間會讓誤差更大：1990 年 7 月的倫敦使用 UTC+1，1988 年 7 月的北京使用 UTC+9。只看牆上時鐘排盤，時柱甚至日柱都會翻轉。
 
 本伺服器會依傳入的經度與 IANA 時區決定性地完成修正，使用的是 [BaZi Brief 免費線上排盤](https://bazibrief.com/zh-hant) 的同一套引擎。
+
+**範圍：** 本 MCP 伺服器只回傳本命四柱與真太陽時計算事實，不包含大運、起運歲數，也不包含 2027 流年解讀。
 
 ## 計算內容
 
@@ -31,16 +35,35 @@
 | `birthTime` | string | 是 | `HH:mm`，24 小時制，00:00 至 23:59 |
 | `longitude` | number | 是 | 十進制度數，-180 至 180，東經為正 |
 | `timezone` | string | 是 | IANA 時區，例如 `Asia/Taipei`、`Europe/London` |
-| `gender` | string | 是 | `male` 或 `female` |
-| `cityName` | string | 否 | 顯示用標籤，會原樣回傳於回應中 |
+| `gender` | string | 是 | `male` 或 `female`；目前僅原樣回傳並用於預填報告連結，不計算大運 |
+| `cityName` | string | 否 | 選填顯示標籤（1–120 字元），提供時會原樣回傳並加入預填報告連結 |
 
-結果會同時以 JSON 文字區塊與 MCP `structuredContent` 回傳，並附帶已宣告的輸出結構描述。
+結果會同時以 JSON 文字區塊與 MCP `structuredContent` 回傳，並附帶已宣告的輸出結構描述。回應包含 `fullReportUrl`，可在 bazibrief.com 以 `utm_source=mcp` 預填同一張命盤；完整六章核心編輯簡報與 PDF 可在該站解鎖，無需重新輸入出生資料。
 
 ## 本地 stdio 模式
 
 需要 Node.js 20 以上版本。
 
 Claude Desktop（`claude_desktop_config.json`）與 Cursor（`mcp.json`）：
+
+```json
+{
+  "mcpServers": {
+    "bazi-brief-mcp": {
+      "command": "npx",
+      "args": ["-y", "bazi-brief-mcp"]
+    }
+  }
+}
+```
+
+Claude Code：
+
+```bash
+claude mcp add bazi-brief-mcp -- npx -y bazi-brief-mcp
+```
+
+或加入專案層級的 `.mcp.json`：
 
 ```json
 {
@@ -79,6 +102,7 @@ Claude Desktop（`claude_desktop_config.json`）與 Cursor（`mcp.json`）：
 {
   "clockTime": "1990-07-14 11:30",
   "trueSolarTime": "1990-07-14 10:24",
+  "fullReportUrl": "https://bazibrief.com/?date=1990-07-14&time=11%3A30&tz=Europe%2FLondon&lng=-0.1276&gender=female&city=London&utm_source=mcp",
   "offsetMinutes": {
     "utcOffset": 60,
     "utcOffsetLabel": "GMT+1 UTC+1:00",
@@ -141,7 +165,7 @@ Claude Desktop（`claude_desktop_config.json`）與 Cursor（`mcp.json`）：
       "branchElement": "earth",
       "hiddenStems": ["戊", "乙", "癸"],
       "hiddenStemTenGods": ["偏印", "正財", "傷官"],
-      "tenGod": "比肩"
+      "tenGod": "日主"
     },
     "hour": {
       "stem": "辛",
@@ -201,12 +225,12 @@ npm run worker:dev
 npm run worker:deploy
 ```
 
-將 HTTP MCP 客戶端指向已部署的端點：
+將 HTTP MCP 客戶端指向已部署的端點。下方 `your-worker.example.workers.dev` 僅為自行部署 Worker 的選填佔位範例，並非 BaZi Brief 提供的託管端點：
 
 ```json
 {
   "mcpServers": {
-    "bazi-true-solar-time-remote": {
+    "bazi-brief-mcp-remote": {
       "url": "https://your-worker.example.workers.dev/mcp"
     }
   }
@@ -250,20 +274,20 @@ const result = calculateTrueSolar({
 - 均時差採 NOAA 傅立葉近似，節氣時刻來自 Astronomy Engine 的 `SearchSunLongitude`。
 - 輸入以 Zod 驗證；stdio 工具、`/mcp` 與 `/api/calculate` 共用同一份結構描述。
 
-## 完整檔案報告
+## 編輯簡報與 PDF
 
-本套件只回傳命盤事實。以同一套引擎產出的完整 7 章 A4 檔案報告為獨立產品；可查看[完整檔案樣例](https://bazibrief.com/zh-hant/sample-brief)了解其結構與深度。
+本套件只回傳本命命盤事實。以同一套引擎產出的完整六章核心編輯簡報與 PDF 為獨立產品；可查看[簡報樣例](https://bazibrief.com/zh-hant/sample-brief)了解其結構與深度。BaZi Brief 的編輯報告與網路服務仍屬專有。
 
 ## 開發
 
 ```bash
 npm install
-npm test
 npm run typecheck
 npm run build
+npm test
 ```
 
-測試涵蓋倫敦夏令時造成的時柱翻轉、23:00 晚子時換日、立春節氣邊界、橫跨歷史夏令時與全球時區的 28 筆回歸案例，以及 stdio 與 Worker HTTP 的 MCP 協定契約和 Worker JSON API。
+測試涵蓋倫敦夏令時造成的時柱翻轉、23:00 晚子時換日、立春節氣邊界、橫跨歷史夏令時與全球時區的 28 筆回歸案例、實際建置後 stdio CLI 子程序（`initialize`、`listTools` 與一次 `calculate_bazi_true_solar_time` 呼叫）、記憶體內 MCP 協定契約，以及 Worker HTTP MCP 與 JSON API。
 
 ## 授權
 

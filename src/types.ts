@@ -8,7 +8,7 @@ export type Stem = (typeof STEMS)[number];
 export type Branch = (typeof BRANCHES)[number];
 
 export const TEN_GODS = [
-  "比肩", "劫財", "食神", "傷官", "偏財", "正財", "七殺", "正官", "偏印", "正印",
+  "比肩", "劫財", "食神", "傷官", "偏財", "正財", "七殺", "正官", "偏印", "正印", "日主",
 ] as const;
 export type TenGod = (typeof TEN_GODS)[number];
 
@@ -115,6 +115,6 @@ export interface CalculationResult {
     gender: Gender;
     cityName: string | null;
   };
-  full_report_url: string;
+  fullReportUrl: string;
   attribution: Attribution;
 }

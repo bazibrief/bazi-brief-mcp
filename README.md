@@ -2,13 +2,17 @@ English | [繁體中文](./README.zh-Hant.md)
 
 # bazi-brief-mcp
 
-Astronomical True Solar Time & Four Pillars (BaZi) MCP server in TypeScript. It applies longitude correction, the equation of time, historical daylight saving time, and exact solar-term boundaries before assigning the pillars, and returns the uncalibrated clock chart beside the corrected one.
+Our MCP server for traditional Four Pillars of Destiny calculations is open source on GitHub. BaZi Brief's editorial reports and web-based services remain proprietary.
+
+This TypeScript server applies longitude correction, the equation of time, historical daylight saving time, and exact solar-term boundaries before assigning the pillars, and returns the uncalibrated clock chart beside the corrected one.
 
 ## Why ordinary BaZi tools flip the Hour Pillar
 
 Most calculators take the civil clock time as if it were local solar time. At longitude 0° but in UTC+1, that is a full hour early; at 0.1276°W in London the longitude term alone is about -0.51 minutes, and the equation of time moves another -5.7 minutes in January. Those few minutes are enough to push 11:30 back into the previous two-hour branch, or 23:59 past the 23:00 late-Zi day boundary. Historical DST makes the error larger: London in July 1990 ran at UTC+1, and Beijing in July 1988 ran at UTC+9. A chart built from the wall clock flips the Hour Pillar or even the Day Pillar.
 
 This server does the correction deterministically from the supplied longitude and IANA time zone, using the same engine as the free online chart at [BaZi Brief](https://bazibrief.com).
+
+**Scope:** this MCP server returns natal Four Pillars and true solar time calculation facts only. It does not calculate luck cycles (大运), start-of-luck age (起运岁数), or a 2027 annual interpretation.
 
 ## What it calculates
 
@@ -31,16 +35,35 @@ Tool name: `calculate_bazi_true_solar_time`
 | `birthTime` | string | yes | `HH:mm`, 24-hour clock, 00:00 to 23:59 |
 | `longitude` | number | yes | Decimal degrees, -180 to 180, east positive |
 | `timezone` | string | yes | IANA time zone, for example `Europe/London` |
-| `gender` | string | yes | `male` or `female` |
-| `cityName` | string | no | Display label echoed in the response |
+| `gender` | string | yes | `male` or `female`; currently echoed and used only for the prefilled report link |
+| `cityName` | string | no | Optional display label (1–120 characters), echoed and added to the prefilled report link when supplied |
 
-The result is returned both as a JSON text block and as MCP `structuredContent` with a declared output schema. It includes `full_report_url`, which opens the same chart pre-filled on bazibrief.com with `utm_source=mcp`; the full 11-page reading and PDF can be unlocked there without re-entering birth details.
+The result is returned both as a JSON text block and as MCP `structuredContent` with a declared output schema. It includes `fullReportUrl`, which opens the same chart pre-filled on bazibrief.com with `utm_source=mcp`; the complete six-chapter core editorial brief and PDF can be unlocked there without re-entering birth details.
 
 ## Local stdio mode
 
 Requires Node.js 20 or later.
 
 Claude Desktop (`claude_desktop_config.json`) and Cursor (`mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "bazi-brief-mcp": {
+      "command": "npx",
+      "args": ["-y", "bazi-brief-mcp"]
+    }
+  }
+}
+```
+
+Claude Code:
+
+```bash
+claude mcp add bazi-brief-mcp -- npx -y bazi-brief-mcp
+```
+
+Or add a project-scoped `.mcp.json`:
 
 ```json
 {
@@ -79,7 +102,7 @@ London is on British Summer Time (UTC+1) on 1990-07-14. The true solar time is 1
 {
   "clockTime": "1990-07-14 11:30",
   "trueSolarTime": "1990-07-14 10:24",
-  "full_report_url": "https://bazibrief.com/?date=1990-07-14&time=11%3A30&tz=Europe%2FLondon&lng=-0.1276&gender=female&city=London&utm_source=mcp",
+  "fullReportUrl": "https://bazibrief.com/?date=1990-07-14&time=11%3A30&tz=Europe%2FLondon&lng=-0.1276&gender=female&city=London&utm_source=mcp",
   "offsetMinutes": {
     "utcOffset": 60,
     "utcOffsetLabel": "GMT+1 UTC+1:00",
@@ -142,7 +165,7 @@ London is on British Summer Time (UTC+1) on 1990-07-14. The true solar time is 1
       "branchElement": "earth",
       "hiddenStems": ["戊", "乙", "癸"],
       "hiddenStemTenGods": ["偏印", "正財", "傷官"],
-      "tenGod": "比肩"
+      "tenGod": "日主"
     },
     "hour": {
       "stem": "辛",
@@ -202,12 +225,12 @@ npm run worker:dev
 npm run worker:deploy
 ```
 
-Point an HTTP MCP client at the deployed endpoint:
+Point an HTTP MCP client at your deployed endpoint. `your-worker.example.workers.dev` below is only a placeholder for an optional self-deployed Worker, not a hosted BaZi Brief endpoint:
 
 ```json
 {
   "mcpServers": {
-    "bazi-true-solar-time-remote": {
+    "bazi-brief-mcp-remote": {
       "url": "https://your-worker.example.workers.dev/mcp"
     }
   }
@@ -251,20 +274,20 @@ The full algorithm notes, classical source citations, and edge-case conventions 
 - The equation of time is the NOAA Fourier approximation; solar-term instants come from Astronomy Engine's `SearchSunLongitude`.
 - Inputs are validated with Zod; the same schema backs the stdio tool, `/mcp`, and `/api/calculate`.
 
-## Full Archival Report
+## Editorial Brief & PDF
 
-This package returns chart facts only. The complete 7-chapter A4 archival dossier produced from the same engine is separate; you can view the [sample archival report](https://bazibrief.com/sample-brief) for its structure and depth.
+This package returns natal chart facts only. The complete six-chapter core editorial brief and PDF produced from the same engine is separate; you can view the [sample brief](https://bazibrief.com/sample-brief) for its structure and depth. BaZi Brief's editorial reports and web-based services remain proprietary.
 
 ## Development
 
 ```bash
 npm install
-npm test
 npm run typecheck
 npm run build
+npm test
 ```
 
-Tests cover the London DST Hour Pillar flip, the 23:00 late-Zi day roll, the Li Chun solar-term boundary, a 28-case regression fixture across historical DST and global zones, the MCP protocol contract over stdio and Worker HTTP, and the Worker JSON API.
+Tests cover the London DST Hour Pillar flip, the 23:00 late-Zi day roll, the Li Chun solar-term boundary, a 28-case regression fixture across historical DST and global zones, the real built stdio CLI subprocess (`initialize`, `listTools`, and one `calculate_bazi_true_solar_time` call), the in-memory MCP protocol contract, and the Worker HTTP MCP plus JSON API.
 
 ## License
 

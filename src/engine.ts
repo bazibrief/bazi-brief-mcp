@@ -75,7 +75,7 @@ export function calculateTrueSolar(input: CalculateInput): CalculationResult {
   const fourPillars: FourPillars = {
     year: enrichPillar(built.year, dayStem),
     month: enrichPillar(built.month, dayStem),
-    day: enrichPillar(built.day, dayStem),
+    day: { ...enrichPillar(built.day, dayStem), tenGod: "日主" },
     hour: enrichPillar(built.hour, dayStem),
   };
 
@@ -132,7 +132,7 @@ export function calculateTrueSolar(input: CalculateInput): CalculationResult {
       gender: input.gender,
       cityName: input.cityName?.trim() || null,
     },
-    full_report_url: buildFullReportUrl(input),
+    fullReportUrl: buildFullReportUrl(input),
     attribution: { ...ATTRIBUTION },
   };
 }

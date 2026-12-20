@@ -26,6 +26,9 @@ describe("worker HTTP API", () => {
     expect(response.status).toBe(200);
     const body = (await response.json()) as Record<string, any>;
     expect(body.name).toBe("bazi-brief-mcp");
+    expect(body.description).toBe(
+      "Our MCP server for traditional Four Pillars of Destiny calculations is open source on GitHub. BaZi Brief's editorial reports and web-based services remain proprietary.",
+    );
     expect(body.endpoints).toEqual({
       mcp: "POST /mcp",
       calculate: "POST /api/calculate",
@@ -144,7 +147,7 @@ describe("worker HTTP API", () => {
     expect(structured.trueSolarTime).toBe("1990-07-14 10:24");
     expect(structured.pillarShiftCheck.hourPillarShifted).toBe(true);
     expect(structured.attribution.fullDossierUrl).toBe("https://bazibrief.com");
-    expect(structured.full_report_url).toBe(
+    expect(structured.fullReportUrl).toBe(
       "https://bazibrief.com/?date=1990-07-14&time=11%3A30&tz=Europe%2FLondon&lng=-0.1276&gender=female&city=London&utm_source=mcp",
     );
   });

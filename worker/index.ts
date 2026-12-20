@@ -88,7 +88,7 @@ export default {
         name: SERVER_NAME,
         version: SERVER_VERSION,
         description:
-          "Astronomical True Solar Time & Four Pillars (BaZi) MCP server",
+          "Our MCP server for traditional Four Pillars of Destiny calculations is open source on GitHub. BaZi Brief's editorial reports and web-based services remain proprietary.",
         tool: TOOL_NAME,
         endpoints: {
           mcp: "POST /mcp",
