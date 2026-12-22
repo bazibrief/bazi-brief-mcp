@@ -1,6 +1,8 @@
 English | [繁體中文](./README.zh-Hant.md)
 
 # bazi-brief-mcp
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bazibrief-bazi-brief-mcp-8de5fa63/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bazibrief-bazi-brief-mcp-8de5fa63)
+
 
 Our MCP server for traditional Four Pillars of Destiny calculations is open source on GitHub. BaZi Brief's editorial reports and web-based services remain proprietary.
 
